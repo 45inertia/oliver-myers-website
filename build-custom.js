@@ -8,8 +8,9 @@ async function serialiseJSON(inputArray, filename, outPath) {
   // serialise the objects into json
   try {
     let outString = JSON.stringify(inputArray, null, 2);
-    await fs.writeFile(outPath + filename, outString);
-    console.log("Written: " + outPath + filename);
+    const filePath = outPath + filename;
+    await fs.writeFile(filePath, outString);
+    console.log("Written: " + filePath);
   } catch (e) {
     console.error(e);
   }
@@ -92,13 +93,12 @@ async function recurseGetFilesInDirec(inputPath) {
   return objectArray;
 }
 
-export default async function runScript() {
 // gets the dirname of this .js script file
 const __dirname = import.meta.dirname;
-
 const pathToPublic = path.join(__dirname, "public/");
-
 const treeOutPath = path.join(__dirname, "src/trees/");
+
+export async function buildTrees() {
 const createTreeDir = await fs.mkdir(treeOutPath, {recursive: true});
 console.log("Creating Tree Directory: " + createTreeDir);
 
