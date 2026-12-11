@@ -34,19 +34,6 @@ function TreeList({ nodes, currentPath }) {
   );
 }
 
-function recursiveBuildTree({ tree }) {
-  let recursiveTree;
-  for (const node of tree) {
-    if (node.isDirectory) {
-      let dirNode = <DirectoryNode node={node} subfiles={recursiveBuildTree(node.subfiles)} />
-      recursiveTree += dirNode;
-    } else {
-      recursiveTree += <PostNode node={node} />
-    }
-  }
-  return recursiveTree;
-}
-
 function PostNode({ node, isActive }) {
   return (
     <Link to={node.relativePath} className={isActive ? 'post-active' : 'post'}>
